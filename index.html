@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ならべかえ英作文</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* 直線のノート罫線の上に、単語カードを置いて文を作る。カードはキーキャップ風、罫線は4線ノートの基線。 */
+:root{
+  --paper:#f2f5fa; --card:#ffffff; --ink:#16233f; --sub:#5a6785;
+  --line:#b9c9e6; --base:#3b5fa8; --good:#15906a; --bad:#d6403f; --mark:#ffe27a;
+  --jp:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
+  --en:"Andika","Comic Sans MS","Trebuchet MS",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0e1526; --card:#18223a; --ink:#e9eefc; --sub:#9db0d6; --line:#2d4574; --base:#7aa2f0; --good:#4fd0a0; --bad:#ff7b78; --mark:#6b5a14; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --paper:#0e1526; --card:#18223a; --ink:#e9eefc; --sub:#9db0d6; --line:#2d4574; --base:#7aa2f0; --good:#4fd0a0; --bad:#ff7b78; --mark:#6b5a14; color-scheme:dark;}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--jp);font-weight:500;line-height:1.6;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--base);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.app{max-width:560px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.brand{font-weight:700;font-size:20px;letter-spacing:.02em;margin:0}
+.brand span{background:linear-gradient(transparent 62%,var(--mark) 62%);padding:0 2px}
+.crumb{font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}
+.btn{display:block;width:100%;height:54px;border-radius:16px;border:2px solid var(--ink);background:var(--card);font-weight:700;font-size:17px}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.small{height:42px;font-size:15px;border-radius:12px;width:auto;padding:0 16px}
+.row{display:flex;gap:12px}
+.row > .btn{flex:1}
+</style>
+<main class="app">
+  <header class="top">
+    <h1 class="brand"><span>ならべかえ</span>英作文</h1>
+    <div class="crumb" id="crumb"></div>
+  </header>
+
+  <section id="home">
+    <style>
+      .demo{background:var(--card);border-radius:20px;padding:16px 16px 8px;margin-bottom:16px;border:1px solid var(--line)}
+      .demo p{margin:0 0 8px;color:var(--sub);font-size:15px}
+      .lead{font-size:18px;margin:0 0 4px;font-weight:700}
+      .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+      .chip{height:42px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:15px}
+      .chip[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+      .label{font-size:14px;color:var(--sub);margin:16px 0 0}
+      .stats{margin:16px 0 0;padding:12px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:15px;font-variant-numeric:tabular-nums}
+      .stats b{font-weight:700}
+    </style>
+    <div class="demo" aria-hidden="true">
+      <p>わたしは犬が好きです。</p>
+      <div class="zone demo-zone"><span class="tile placed">I</span><span class="tile placed">like</span><span class="tile placed">dogs</span><span class="punct">.</span></div>
+    </div>
+    <p class="lead">日本語を見て、英語の語順にならべよう。</p>
+    <p class="label" style="margin-top:4px">出す問題</p>
+    <div class="chips" id="chips" role="group" aria-label="出す問題をえらぶ">
+      <button class="chip" data-cat="all" aria-pressed="true">すべて</button>
+      <button class="chip" data-cat="I" aria-pressed="false">I の文</button>
+      <button class="chip" data-cat="You" aria-pressed="false">You の文</button>
+      <button class="chip" data-cat="neg" aria-pressed="false">否定文</button>
+      <button class="chip" data-cat="ask" aria-pressed="false">疑問文</button>
+    </div>
+    <button class="btn primary" id="start">5問はじめる</button>
+    <div class="stats" id="stats"></div>
+    <p class="label">問題はワークシートの例文（I と You の現在形）32問です。まちがえた問題は、次回から多めに出ます。ひっかけの単語が1つ混ざる問題もあります。</p>
+  </section>
+
+  <section id="quiz" hidden>
+    <style>
+      .ja{background:var(--card);border-radius:18px;border:1px solid var(--line);padding:16px;margin:0 0 16px;font-size:22px;font-weight:700;line-height:1.5}
+      .ja small{display:block;color:var(--sub);font-size:13px;font-weight:500;margin-bottom:2px}
+      .zone{position:relative;display:flex;flex-wrap:wrap;align-items:flex-start;column-gap:10px;row-gap:12px;padding:8px 12px 2px;min-height:70px;border-radius:14px;
+        background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 60px,var(--base) 60px,var(--base) 62px,transparent 62px,transparent 64px),
+                         repeating-linear-gradient(to bottom,transparent 0,transparent 22px,var(--line) 22px,var(--line) 23px,transparent 23px,transparent 64px);
+        background-color:var(--card)}
+      .zone[data-empty="1"]::before{content:"ここに英語の単語をならべる";position:absolute;left:14px;top:20px;font-size:15px;color:var(--sub);pointer-events:none}
+      .tile{height:52px;min-width:52px;padding:0 14px;border-radius:12px;border:2px solid var(--ink);border-bottom-width:5px;background:var(--card);font-family:var(--en);font-weight:700;font-size:22px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+      .tile:active{transform:translateY(2px);border-bottom-width:3px}
+      .tile.placed{background:var(--mark);color:var(--ink)}
+      .punct{height:52px;display:inline-flex;align-items:flex-end;font-family:var(--en);font-weight:700;font-size:30px;line-height:1;padding-bottom:6px}
+      .bank{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0;min-height:64px}
+      .bank .tile:disabled{opacity:.5;cursor:default}
+      .fb{border-radius:18px;padding:16px;margin-top:16px;border:2px solid var(--line);background:var(--card)}
+      .fb.ok{border-color:var(--good)}
+      .fb.ng{border-color:var(--bad)}
+      .fb h2{margin:0 0 4px;font-size:20px}
+      .fb.ok h2{color:var(--good)}
+      .fb.ng h2{color:var(--bad)}
+      .fb .ans{font-family:var(--en);font-size:22px;font-weight:700;margin:8px 0;line-height:1.4}
+      .fb .mine{font-family:var(--en);font-size:17px;color:var(--sub);text-decoration:line-through;text-decoration-color:var(--bad)}
+      .fb p{margin:6px 0}
+      .fb .note{font-size:15px}
+      .fb .todo{font-size:14px;color:var(--sub)}
+      .tag{display:inline-block;background:var(--mark);padding:0 10px;border-radius:999px;font-size:13px;font-weight:700;margin-left:8px;vertical-align:2px}
+      .bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-bottom:16px}
+      .bar i{display:block;height:100%;background:var(--base);width:0;transition:width .25s}
+    </style>
+    <div class="bar" aria-hidden="true"><i id="barfill"></i></div>
+    <p class="ja" id="ja"></p>
+    <div class="zone" id="zone" data-empty="1" aria-label="あなたの答え"></div>
+    <div class="bank" id="bank" aria-label="単語カード"></div>
+    <div class="row" id="actions">
+      <button class="btn" id="reset">やり直す</button>
+      <button class="btn primary" id="check" disabled>答え合わせ</button>
+    </div>
+    <div class="fb" id="fb" hidden role="status" aria-live="polite"></div>
+    <div id="nextwrap" style="margin-top:16px" hidden><button class="btn primary" id="next">つぎへ</button></div>
+  </section>
+
+  <section id="result" hidden>
+    <style>
+      .score{background:var(--card);border-radius:20px;border:1px solid var(--line);padding:20px;margin-bottom:16px}
+      .score .big{font-size:40px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+      .score p{margin:4px 0 0}
+      .miss{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px}
+      .miss li{background:var(--card);border-radius:14px;border:1px solid var(--line);padding:12px 14px}
+      .miss .e{font-family:var(--en);font-weight:700;font-size:19px}
+      .miss .j{font-size:14px;color:var(--sub)}
+      .miss .btn{margin-top:8px}
+    </style>
+    <div class="score">
+      <div class="big" id="rscore"></div>
+      <p id="rmsg"></p>
+    </div>
+    <ul class="miss" id="rmiss"></ul>
+    <div class="row">
+      <button class="btn" id="rhome">ホームへ</button>
+      <button class="btn primary" id="again">もう一度</button>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  // 例文: [id, 日本語, 英文(句読点なし), 句読点, 主語, 種類, ひっかけ単語, 別解, ヒント]
+  var ROWS = [
+    [1,'私は学生です。','I am a student','.','I','肯定',[],[],'I のあとの be動詞は am です。'],
+    [2,'私は日本出身です。','I am from Japan','.','I','肯定',[],[],'from は「～出身」。I am from ～. の形です。'],
+    [3,'私は12歳です。','I am twelve','.','I','肯定',[],[],'年れいも I am ＋ 数字 で言えます。'],
+    [4,'私はおなかがすいています。','I am hungry','.','I','肯定',[],[],'気持ちや状態を言うときも I am ＋ 言葉。'],
+    [5,'私は今、公園にいます。','I am in the park now','.','I','肯定',[],['Now I am in the park'],'in the park は「公園に」。now（今）は文の最後でもOKです。'],
+    [6,'私は犬が好きです。','I like dogs','.','I','肯定',[],[],'like は「好き」という一般動詞なので、am は使いません。'],
+    [7,'私は毎日英語を勉強します。','I study English every day','.','I','肯定',[],['Every day I study English'],'every day は「毎日」。2語で1セットです。'],
+    [8,'私は7時に朝ごはんを食べます。','I eat breakfast at seven','.','I','肯定',[],['At seven I eat breakfast'],'at seven は「7時に」。時間を表す言葉は後ろに置けます。'],
+    [9,'私は自転車で学校に行きます。','I go to school by bike','.','I','肯定',[],[],'go to ～ は「～へ行く」、by bike は「自転車で」。'],
+    [10,'私はよく家で音楽を聞きます。','I often listen to music at home','.','I','肯定',[],[],'often（よく）は一般動詞の前に置きます。'],
+    [11,'私はときどきマンガを読みます。','I sometimes read comics','.','I','肯定',[],[],'sometimes（ときどき）も一般動詞の前です。'],
+    [12,'私は放課後サッカーをします。','I play soccer after school','.','I','肯定',[],[],'after school は「放課後」。'],
+    [13,'私はトマトが好きではありません。','I do not like tomatoes','.','I','否定',['am'],[],'一般動詞（like）の否定文は、動詞の前に do not を置きます。'],
+    [14,'私はスポーツが得意ではありません。','I am not good at sports','.','I','否定',['do'],[],'be動詞（am）の否定文は am not。do は使いません。'],
+    [15,'私は部活動に入っていません。','I am not in a club','.','I','否定',['do'],[],'in a club は「部活動に入っている」。be動詞なので am not です。'],
+    [16,'私はコーヒーを飲みません。','I do not drink coffee','.','I','否定',['am'],[],'一般動詞（drink）の否定文は do not ＋ 動詞。'],
+    [17,'あなたは親切です。','You are kind','.','You','肯定',[],[],'You のあとの be動詞は are です。'],
+    [18,'あなたは私の友達です。','You are my friend','.','You','肯定',[],[],'my friend は「私の友達」。'],
+    [19,'あなたは上手なテニス選手です。','You are a good tennis player','.','You','肯定',[],[],'a good tennis player（上手なテニス選手）は1つのかたまりです。'],
+    [20,'あなたは猫が好きです。','You like cats','.','You','肯定',[],[],'You like ～ は I like ～ と同じ形です。'],
+    [21,'あなたは毎朝走ります。','You run every morning','.','You','肯定',[],['Every morning you run'],'every morning は「毎朝」。'],
+    [22,'あなたは上手に英語を話します。','You speak English well','.','You','肯定',[],[],'well は「上手に」。文の最後に置きます。'],
+    [23,'あなたは放課後サッカーをします。','You play soccer after school','.','You','肯定',[],[],'play soccer は「サッカーをする」。a や the は要りません。'],
+    [24,'あなたは東京出身ではありません。','You are not from Tokyo','.','You','否定',['do'],[],'be動詞（are）の否定文は are not です。'],
+    [25,'あなたはコーヒーを飲みません。','You do not drink coffee','.','You','否定',['are'],[],'一般動詞の否定文は do not ＋ 動詞。'],
+    [26,'あなたは今、忙しくありません。','You are not busy now','.','You','否定',['do'],[],'busy（忙しい）は状態を表す言葉なので are not です。'],
+    [27,'あなたは新入生ですか。','Are you a new student','?','You','疑問',['do'],[],'be動詞（are）の疑問文は、Are を文の最初に置きます。'],
+    [28,'あなたは部活動に入っていますか。','Are you in a club','?','You','疑問',['do'],[],'in a club は be動詞を使うので Are you ～? です。'],
+    [29,'あなたは日曜日は忙しいですか。','Are you busy on Sundays','?','You','疑問',['do'],[],'busy は be動詞を使います。on Sundays は「日曜日に」。'],
+    [30,'あなたは音楽が好きですか。','Do you like music','?','You','疑問',['are'],[],'一般動詞（like）の疑問文は、Do を文の最初に置きます。'],
+    [31,'あなたはギターをひきますか。','Do you play the guitar','?','You','疑問',['are'],[],'楽器には the をつけます（the guitar）。'],
+    [32,'あなたは毎日練習しますか。','Do you practice every day','?','You','疑問',['are'],[],'practice は一般動詞なので Do you ～? です。']
+  ];
+  var Q = ROWS.map(function(r){return {id:r[0],ja:r[1],en:r[2],p:r[3],subj:r[4],type:r[5],extra:r[6],alts:r[7],note:r[8]};});
+  var FILTER = {
+    all:function(){return true;},
+    I:function(q){return q.subj==='I';},
+    You:function(q){return q.subj==='You';},
+    neg:function(q){return q.type==='否定';},
+    ask:function(q){return q.type==='疑問';}
+  };
+
+  var $ = function(id){return document.getElementById(id);};
+  var KEY = 'narabekae-v1';
+  var stats = {misses:{}, days:{}};
+  try{ var raw = localStorage.getItem(KEY); if(raw){ var o = JSON.parse(raw); if(o && o.misses && o.days) stats = o; } }catch(e){}
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(stats)); }catch(e){} }
+  function todayKey(){ var d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+  function day(){ var k=todayKey(); if(!stats.days[k]) stats.days[k]={n:0,ok:0}; return stats.days[k]; }
+
+  var cat = 'all';
+  var round = null;
+  var canSpeak = ('speechSynthesis' in window) && ('SpeechSynthesisUtterance' in window);
+
+  function show(name){
+    ['home','quiz','result'].forEach(function(s){ $(s).hidden = (s!==name); });
+    window.scrollTo(0,0);
+  }
+  function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+  function sentence(words, p){ return words.length ? cap(words.join(' '))+p : ''; }
+  function speak(text){
+    if(!canSpeak) return;
+    try{ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=0.85; speechSynthesis.speak(u); }catch(e){}
+  }
+  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+
+  /* ---------- ホーム ---------- */
+  function renderHome(){
+    var d = day();
+    var weak = Object.keys(stats.misses).filter(function(k){return stats.misses[k]>0;}).length;
+    $('stats').innerHTML = '今日は <b>'+d.n+'</b> 問にちょうせん、<b>'+d.ok+'</b> 問を1回で正解。<br>まだ苦手な問題：<b>'+weak+'</b> 問';
+    $('crumb').textContent = '';
+  }
+  $('chips').addEventListener('click', function(e){
+    var b = e.target.closest('.chip'); if(!b) return;
+    cat = b.getAttribute('data-cat');
+    Array.prototype.forEach.call($('chips').children, function(c){ c.setAttribute('aria-pressed', c===b ? 'true':'false'); });
+  });
+  $('start').addEventListener('click', startRound);
+  $('again').addEventListener('click', startRound);
+  $('rhome').addEventListener('click', function(){ renderHome(); show('home'); });
+
+  /* ---------- ラウンド ---------- */
+  function startRound(){
+    var pool = Q.filter(FILTER[cat]);
+    var picked = pool.map(function(q){ return {q:q, s:(stats.misses[q.id]||0)*2 + Math.random()*3}; })
+      .sort(function(a,b){return b.s-a.s;}).slice(0,5).map(function(x){return {q:x.q, retry:false};});
+    round = {queue:picked, idx:0, first:{}};
+    loadQuestion();
+    show('quiz');
+  }
+
+  function loadQuestion(){
+    var item = round.queue[round.idx], q = item.q;
+    var base = q.en.split(' ').map(function(w,i){ return (i===0 && w!=='I') ? w.toLowerCase() : w; });
+    var all = base.concat(q.extra);
+    var tiles = all.map(function(t,i){ return {id:i, text:t}; });
+    var order = tiles.map(function(t){return t.id;});
+    var guard = 0;
+    do { shuffle(order); guard++; } while (guard<20 && order.slice(0,base.length).every(function(v,i){return v===i;}));
+    round.cur = {q:q, retry:item.retry, tiles:tiles, order:order, placed:[], answered:false, nbase:base.length};
+    $('ja').innerHTML = '';
+    var small = document.createElement('small'); small.textContent = '英語にしよう' ; $('ja').appendChild(small);
+    $('ja').appendChild(document.createTextNode(q.ja));
+    if(item.retry){ var tg=document.createElement('span'); tg.className='tag'; tg.textContent='ふくしゅう'; small.appendChild(tg); }
+    $('fb').hidden = true; $('nextwrap').hidden = true; $('actions').hidden = false;
+    render();
+  }
+
+  function render(){
+    var c = round.cur;
+    var total = round.queue.length;
+    $('crumb').textContent = (round.idx+1)+' / '+total;
+    $('barfill').style.width = (round.idx/total*100)+'%';
+
+    var zone = $('zone'); zone.innerHTML = '';
+    zone.setAttribute('data-empty', c.placed.length ? '0' : '1');
+    c.placed.forEach(function(id, pos){
+      var b = document.createElement('button');
+      b.className = 'tile placed'; b.type='button';
+      b.textContent = pos===0 ? cap(c.tiles[id].text) : c.tiles[id].text;
+      b.disabled = c.answered;
+      b.setAttribute('aria-label', c.tiles[id].text+'（押すと戻す）');
+      b.addEventListener('click', function(){ if(c.answered) return; c.placed.splice(pos,1); render(); });
+      zone.appendChild(b);
+    });
+    var p = document.createElement('span'); p.className='punct'; p.textContent = c.q.p; zone.appendChild(p);
+
+    var bank = $('bank'); bank.innerHTML = '';
+    c.order.forEach(function(id){
+      if(c.placed.indexOf(id)!==-1) return;
+      var b = document.createElement('button');
+      b.className='tile'; b.type='button'; b.textContent = c.tiles[id].text; b.disabled = c.answered;
+      b.addEventListener('click', function(){ if(c.answered) return; c.placed.push(id); render(); });
+      bank.appendChild(b);
+    });
+    $('check').disabled = c.answered || c.placed.length===0;
+    $('reset').disabled = c.answered || c.placed.length===0;
+  }
+
+  $('reset').addEventListener('click', function(){ round.cur.placed = []; render(); });
+
+  $('check').addEventListener('click', function(){
+    var c = round.cur, q = c.q;
+    var words = c.placed.map(function(id){return c.tiles[id].text;});
+    var mine = words.join(' ').toLowerCase();
+    var ok = [q.en].concat(q.alts).map(function(s){return s.toLowerCase();}).indexOf(mine) !== -1;
+    c.answered = true;
+
+    if(round.first[q.id] === undefined){
+      round.first[q.id] = ok;
+      var d = day(); d.n++; if(ok) d.ok++;
+      var m = stats.misses[q.id] || 0;
+      stats.misses[q.id] = ok ? Math.max(0, m-1) : m+1;
+      if(!ok){ round.queue.push({q:q, retry:true}); }
+      save();
+    }
+
+    var fb = $('fb'); fb.innerHTML = ''; fb.className = 'fb '+(ok?'ok':'ng');
+    var h = document.createElement('h2'); h.textContent = ok ? '正解！' : 'おしい！'; fb.appendChild(h);
+    if(!ok){
+      var mm = document.createElement('div'); mm.className='mine'; mm.textContent = sentence(words, q.p); fb.appendChild(mm);
+    }
+    var a = document.createElement('div'); a.className='ans'; a.textContent = sentence(q.en.split(' '), q.p); fb.appendChild(a);
+    var n = document.createElement('p'); n.className='note'; n.textContent = q.note; fb.appendChild(n);
+    if(!ok){
+      var t = document.createElement('p'); t.className='todo'; t.textContent = '正しい文を声に出して1回読んでから、あとでもう一度出ます。'; fb.appendChild(t);
+    }
+    if(canSpeak){
+      var sp = document.createElement('button'); sp.className='btn small'; sp.type='button'; sp.textContent='読み上げ';
+      sp.addEventListener('click', function(){ speak(sentence(q.en.split(' '), q.p)); });
+      fb.appendChild(sp);
+    }
+    fb.hidden = false;
+    $('actions').hidden = true;
+    $('nextwrap').hidden = false;
+    $('next').textContent = (round.idx+1 >= round.queue.length) ? '結果を見る' : 'つぎへ';
+    render();
+    $('fb').scrollIntoView({block:'nearest'});
+  });
+
+  $('next').addEventListener('click', function(){
+    round.idx++;
+    if(round.idx >= round.queue.length){ showResult(); } else { loadQuestion(); }
+  });
+
+  /* ---------- 結果 ---------- */
+  function showResult(){
+    var ids = Object.keys(round.first);
+    var okN = ids.filter(function(k){return round.first[k];}).length;
+    $('rscore').textContent = ids.length+'問中 '+okN+'問、1回で正解';
+    $('rmsg').textContent = okN===ids.length ? 'ぜんぶ1回で正解です。別の種類の問題にも挑戦してみよう。' : 'まちがえた問題は、次回から多めに出ます。正しい文を声に出して読んでおこう。';
+    var ul = $('rmiss'); ul.innerHTML = '';
+    var seen = {};
+    round.queue.forEach(function(it){
+      var q = it.q;
+      if(round.first[q.id] !== false || seen[q.id]) return;
+      seen[q.id] = true;
+      var li = document.createElement('li');
+      var e = document.createElement('div'); e.className='e'; e.textContent = sentence(q.en.split(' '), q.p);
+      var j = document.createElement('div'); j.className='j'; j.textContent = q.ja;
+      li.appendChild(e); li.appendChild(j);
+      if(canSpeak){
+        var sp = document.createElement('button'); sp.className='btn small'; sp.type='button'; sp.textContent='読み上げ';
+        sp.addEventListener('click', function(){ speak(sentence(q.en.split(' '), q.p)); });
+        li.appendChild(sp);
+      }
+      ul.appendChild(li);
+    });
+    $('crumb').textContent = '';
+    $('barfill').style.width = '100%';
+    show('result');
+  }
+
+  renderHome();
+})();
+</script>
+</body>
+</html>
