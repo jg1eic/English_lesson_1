@@ -68,6 +68,18 @@ button:focus-visible{outline:3px solid var(--base);outline-offset:2px}
       .lcard .t{display:block;font-family:var(--en);font-weight:700;font-size:17px;line-height:1.3}
       .lcard .g{display:block;font-size:13px;color:var(--sub);line-height:1.4}
       .lcard .w{display:block;font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
+      .lcard > span:last-child{flex:1;min-width:0}
+      .lcard.done{border-color:var(--good)}
+      .lcard.done .no{background:var(--good);color:var(--paper)}
+      .pbar{display:block;height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:6px 0 2px}
+      .pbar i{display:block;height:100%;background:var(--good);border-radius:4px}
+      .pct{font-weight:700;color:var(--ink)}
+      .prog{background:var(--card);border-radius:16px;border:1px solid var(--line);padding:12px 16px;margin-bottom:12px;font-variant-numeric:tabular-nums}
+      .prog .big{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
+      .prog .big b{font-size:28px}
+      .prog .row2{display:flex;justify-content:space-between;font-size:14px;margin-top:8px}
+      .prog .key{font-size:12px;color:var(--sub);margin:8px 0 0}
+      .medal{display:inline-block;background:var(--good);color:var(--paper);border-radius:999px;padding:0 10px;font-size:12px;font-weight:700;margin-left:6px;vertical-align:2px}
       .lcard.mix{border-style:dashed}
       .back{background:none;border:0;padding:0;color:var(--base);font-weight:700;font-size:15px;margin-bottom:8px}
       .lhead{background:var(--card);border-radius:20px;padding:16px;margin-bottom:12px;border:1px solid var(--line)}
@@ -89,11 +101,12 @@ button:focus-visible{outline:3px solid var(--base);outline-offset:2px}
       <h2 class="t" id="ltitle"></h2>
       <p id="lsub"></p>
     </div>
+    <div class="prog" id="prog"></div>
     <p class="label" style="margin-top:4px">出す問題</p>
     <div class="chips" id="chips" role="group" aria-label="出す問題をえらぶ"></div>
     <button class="btn primary" id="start">5問はじめる</button>
     <div class="stats" id="stats"></div>
-    <p class="label">まちがえた問題は、次回から多めに出ます。ひっかけの単語が1つ混ざる問題もあります。</p>
+    <p class="label">正解した問題が「クリア」になります。まちがえた問題は「苦手」になり、正解できるまで多めに出ます。ひっかけの単語が1つ混ざる問題もあります。</p>
   </section>
 
   <section id="quiz" hidden>
@@ -217,6 +230,10 @@ button:focus-visible{outline:3px solid var(--base);outline-offset:2px}
   }
   function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
   function weakCount(qs){ return qs.filter(function(q){ return (stats.misses[q.id]||0)>0; }).length; }
+  // 達成度：最後の答えが正解で、苦手が残っていない問題を「クリア」とする
+  function clearCount(qs){ return qs.filter(function(q){ return stats.misses[q.id]===0; }).length; }
+  function pct(qs){ return qs.length ? Math.round(clearCount(qs)/qs.length*100) : 0; }
+  function bar(p){ var b=el('span','pbar'); var i=el('i'); i.style.width=p+'%'; b.appendChild(i); return b; }
   function curQs(){ return lesson ? lesson.qs : Q; }
   function findLesson(no){ for(var i=0;i<LESSONS.length;i++){ if(LESSONS[i].no===no) return LESSONS[i]; } return null; }
   function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
@@ -224,20 +241,26 @@ button:focus-visible{outline:3px solid var(--base);outline-offset:2px}
   /* ---------- Lesson 一覧 ---------- */
   function renderMenu(){
     var d = day();
-    $('mstats').innerHTML = '今日は <b>'+d.n+'</b> 問にちょうせん、<b>'+d.ok+'</b> 問を1回で正解。<br>まだ苦手な問題：ぜんぶで <b>'+weakCount(Q)+'</b> 問';
+    $('mstats').innerHTML = '今日は <b>'+d.n+'</b> 問にちょうせん、<b>'+d.ok+'</b> 問を1回で正解。<br>ぜんぶの達成度：<b>'+pct(Q)+'%</b>（'+clearCount(Q)+' / '+Q.length+' 問クリア）';
     var ul = $('lessons'); ul.innerHTML = '';
-    function card(no, title, sub, w, href, mix){
-      var li = el('li'); var b = el('button', 'lcard'+(mix?' mix':'')); b.type='button';
+    function card(no, title, sub, qs, href, mix){
+      var p = pct(qs);
+      var li = el('li'); var b = el('button', 'lcard'+(mix?' mix':'')+(p===100?' done':'')); b.type='button';
       b.appendChild(el('span','no',no));
-      var box = el('span'); box.appendChild(el('span','t',title)); box.appendChild(el('span','g',sub)); box.appendChild(el('span','w',w));
+      var box = el('span'); var t = el('span','t',title);
+      if(p===100) t.appendChild(el('span','medal','コンプリート'));
+      box.appendChild(t); box.appendChild(el('span','g',sub)); box.appendChild(bar(p));
+      var w = el('span','w'); w.appendChild(el('span','pct',p+'%'));
+      w.appendChild(document.createTextNode('　クリア '+clearCount(qs)+' / '+qs.length+' 問・苦手 '+weakCount(qs)+' 問'));
+      box.appendChild(w);
       b.appendChild(box);
       b.addEventListener('click', function(){ location.hash = href; });
       li.appendChild(b); ul.appendChild(li);
     }
     LESSONS.forEach(function(L){
-      card(L.no, 'Lesson '+L.no, L.grammar, '全 '+L.qs.length+' 問・苦手 '+weakCount(L.qs)+' 問', 'L'+L.no);
+      card(L.no, 'Lesson '+L.no, L.grammar, L.qs, 'L'+L.no);
     });
-    card('★', 'まとめ（Lesson 1〜'+LESSONS.length+'）', '全部の Lesson からまぜて出題。苦手な問題が多めに出ます。', '全 '+Q.length+' 問・苦手 '+weakCount(Q)+' 問', 'all', true);
+    card('★', 'まとめ（Lesson 1〜'+LESSONS.length+'）', '全部の Lesson からまぜて出題。苦手な問題が多めに出ます。', Q, 'all', true);
     $('crumb').textContent = '';
   }
 
@@ -251,6 +274,7 @@ button:focus-visible{outline:3px solid var(--base);outline-offset:2px}
     if(qs.some(function(q){return q.type==='否定';})) f.push({k:'neg', label:'否定文', test:function(q){return q.type==='否定';}});
     if(qs.some(function(q){return q.type==='疑問';})) f.push({k:'ask', label:'疑問文', test:function(q){return q.type==='疑問';}});
     f.push({k:'weak', label:'苦手だけ', test:function(q){return (stats.misses[q.id]||0)>0;}});
+    f.push({k:'new', label:'まだの問題', test:function(q){return stats.misses[q.id]===undefined;}});
     return f;
   }
   function renderHome(){
@@ -273,8 +297,24 @@ button:focus-visible{outline:3px solid var(--base);outline-offset:2px}
       chips.appendChild(b);
     });
     var d = day(), qs = curQs();
-    $('stats').innerHTML = '今日は <b>'+d.n+'</b> 問にちょうせん、<b>'+d.ok+'</b> 問を1回で正解。<br>この'+(lesson?' Lesson':'まとめ')+'の苦手な問題：<b>'+weakCount(qs)+'</b> 問（全 '+qs.length+' 問）';
+    $('stats').innerHTML = '今日は <b>'+d.n+'</b> 問にちょうせん、<b>'+d.ok+'</b> 問を1回で正解。';
+    renderProg(qs);
     updateStart();
+  }
+  function renderProg(qs){
+    var box = $('prog'); box.innerHTML = '';
+    var p = pct(qs), c = clearCount(qs), w = weakCount(qs);
+    var big = el('div','big'); big.appendChild(el('span',null,'達成度'+(p===100?'　コンプリート！':'')));
+    var bb = el('b',null,p+'%'); big.appendChild(bb); box.appendChild(big);
+    box.appendChild(bar(p));
+    box.appendChild(el('div','key','クリア '+c+'・苦手 '+w+'・まだ '+(qs.length-c-w)+'（全 '+qs.length+' 問）'));
+    var groups = lesson
+      ? lesson.parts.map(function(name,i){ return {label:'Part '+(i+1)+'　'+name, qs:qs.filter(function(q){return q.part===i+1;})}; })
+      : LESSONS.map(function(L){ return {label:'Lesson '+L.no, qs:L.qs}; });
+    groups.forEach(function(g){
+      var r = el('div','row2'); r.appendChild(el('span',null,g.label)); r.appendChild(el('span','pct',pct(g.qs)+'%'));
+      box.appendChild(r); box.appendChild(bar(pct(g.qs)));
+    });
   }
   function pool(){
     var f = filters().filter(function(x){return x.k===cat;})[0];
@@ -283,7 +323,7 @@ button:focus-visible{outline:3px solid var(--base);outline-offset:2px}
   function updateStart(){
     var n = pool().length;
     $('start').disabled = n===0;
-    $('start').textContent = n===0 ? '苦手な問題はありません' : Math.min(5,n)+'問はじめる';
+    $('start').textContent = n===0 ? (cat==='new' ? 'まだの問題はありません' : '苦手な問題はありません') : Math.min(5,n)+'問はじめる';
   }
   $('chips').addEventListener('click', function(e){
     var b = e.target.closest('.chip'); if(!b) return;
@@ -308,7 +348,7 @@ button:focus-visible{outline:3px solid var(--base);outline-offset:2px}
 
   /* ---------- ラウンド ---------- */
   function startRound(){
-    var picked = pool().map(function(q){ return {q:q, s:(stats.misses[q.id]||0)*2 + Math.random()*3}; })
+    var picked = pool().map(function(q){ return {q:q, s:(stats.misses[q.id]||0)*2 + (stats.misses[q.id]===undefined ? 1.5 : 0) + Math.random()*3}; })
       .sort(function(a,b){return b.s-a.s;}).slice(0,5).map(function(x){return {q:x.q, retry:false};});
     round = {queue:picked, idx:0, first:{}};
     loadQuestion();
@@ -414,7 +454,9 @@ button:focus-visible{outline:3px solid var(--base);outline-offset:2px}
     var ids = Object.keys(round.first);
     var okN = ids.filter(function(k){return round.first[k];}).length;
     $('rscore').textContent = ids.length+'問中 '+okN+'問、1回で正解';
-    $('rmsg').textContent = okN===ids.length ? 'ぜんぶ1回で正解です。ほかの Part や Lesson にも挑戦してみよう。' : 'まちがえた問題は、次回から多めに出ます。正しい文を声に出して読んでおこう。';
+    var qs = curQs();
+    $('rmsg').textContent = (okN===ids.length ? 'ぜんぶ1回で正解です。' : 'まちがえた問題は、次回から多めに出ます。正しい文を声に出して読んでおこう。')
+      + '　'+(lesson ? 'Lesson '+lesson.no : 'まとめ')+' の達成度：'+pct(qs)+'%'+(pct(qs)===100 ? '（コンプリート！）' : '');
     var ul = $('rmiss'); ul.innerHTML = '';
     var seen = {};
     round.queue.forEach(function(it){
