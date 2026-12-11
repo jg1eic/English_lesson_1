@@ -49,34 +49,51 @@ button:focus-visible{outline:3px solid var(--base);outline-offset:2px}
     <div class="crumb" id="crumb"></div>
   </header>
 
-  <section id="home">
+  <section id="menu">
     <style>
       .demo{background:var(--card);border-radius:20px;padding:16px 16px 8px;margin-bottom:16px;border:1px solid var(--line)}
       .demo p{margin:0 0 8px;color:var(--sub);font-size:15px}
       .lead{font-size:18px;margin:0 0 4px;font-weight:700}
       .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
-      .chip{height:42px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:15px}
+      .chip{min-height:42px;padding:4px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:15px;line-height:1.3}
+      .chip small{display:block;font-family:var(--en);font-weight:400;font-size:12px;color:var(--sub)}
       .chip[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+      .chip[aria-pressed="true"] small{color:var(--paper)}
       .label{font-size:14px;color:var(--sub);margin:16px 0 0}
       .stats{margin:16px 0 0;padding:12px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:15px;font-variant-numeric:tabular-nums}
       .stats b{font-weight:700}
+      .lessons{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+      .lcard{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:12px 14px;border-radius:16px;border:2px solid var(--line);background:var(--card)}
+      .lcard .no{flex:none;width:46px;height:46px;border-radius:12px;background:var(--mark);color:var(--ink);display:flex;align-items:center;justify-content:center;font-family:var(--en);font-weight:700;font-size:22px}
+      .lcard .t{display:block;font-family:var(--en);font-weight:700;font-size:17px;line-height:1.3}
+      .lcard .g{display:block;font-size:13px;color:var(--sub);line-height:1.4}
+      .lcard .w{display:block;font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
+      .lcard.mix{border-style:dashed}
+      .back{background:none;border:0;padding:0;color:var(--base);font-weight:700;font-size:15px;margin-bottom:8px}
+      .lhead{background:var(--card);border-radius:20px;padding:16px;margin-bottom:12px;border:1px solid var(--line)}
+      .lhead .t{font-family:var(--en);font-weight:700;font-size:22px;line-height:1.3;margin:0}
+      .lhead p{margin:4px 0 0;font-size:14px;color:var(--sub)}
     </style>
     <div class="demo" aria-hidden="true">
       <p>わたしは犬が好きです。</p>
       <div class="zone demo-zone"><span class="tile placed">I</span><span class="tile placed">like</span><span class="tile placed">dogs</span><span class="punct">.</span></div>
     </div>
-    <p class="lead">日本語を見て、英語の語順にならべよう。</p>
-    <p class="label" style="margin-top:4px">出す問題</p>
-    <div class="chips" id="chips" role="group" aria-label="出す問題をえらぶ">
-      <button class="chip" data-cat="all" aria-pressed="true">すべて</button>
-      <button class="chip" data-cat="I" aria-pressed="false">I の文</button>
-      <button class="chip" data-cat="You" aria-pressed="false">You の文</button>
-      <button class="chip" data-cat="neg" aria-pressed="false">否定文</button>
-      <button class="chip" data-cat="ask" aria-pressed="false">疑問文</button>
+    <p class="lead">Lesson をえらんで、英語の語順にならべよう。</p>
+    <div class="stats" id="mstats"></div>
+    <ul class="lessons" id="lessons"></ul>
+  </section>
+
+  <section id="home" hidden>
+    <button class="back" id="toMenu" type="button">← Lesson 一覧へ</button>
+    <div class="lhead">
+      <h2 class="t" id="ltitle"></h2>
+      <p id="lsub"></p>
     </div>
+    <p class="label" style="margin-top:4px">出す問題</p>
+    <div class="chips" id="chips" role="group" aria-label="出す問題をえらぶ"></div>
     <button class="btn primary" id="start">5問はじめる</button>
     <div class="stats" id="stats"></div>
-    <p class="label">問題はワークシートの例文（I と You の現在形）32問です。まちがえた問題は、次回から多めに出ます。ひっかけの単語が1つ混ざる問題もあります。</p>
+    <p class="label">まちがえた問題は、次回から多めに出ます。ひっかけの単語が1つ混ざる問題もあります。</p>
   </section>
 
   <section id="quiz" hidden>
@@ -138,72 +155,58 @@ button:focus-visible{outline:3px solid var(--base);outline-offset:2px}
     </div>
     <ul class="miss" id="rmiss"></ul>
     <div class="row">
-      <button class="btn" id="rhome">ホームへ</button>
+      <button class="btn" id="rhome">もどる</button>
       <button class="btn primary" id="again">もう一度</button>
     </div>
   </section>
 </main>
 
+<script src="lessons/lesson1.js"></script>
+<script src="lessons/lesson2.js"></script>
+<script src="lessons/lesson3.js"></script>
+<script src="lessons/lesson4.js"></script>
+<script src="lessons/lesson5.js"></script>
+<script src="lessons/lesson6.js"></script>
+<script src="lessons/lesson7.js"></script>
+<script src="lessons/lesson8.js"></script>
+<script src="lessons/lesson9.js"></script>
 <script>
 (function(){
-  // 例文: [id, 日本語, 英文(句読点なし), 句読点, 主語, 種類, ひっかけ単語, 別解, ヒント]
-  var ROWS = [
-    [1,'私は学生です。','I am a student','.','I','肯定',[],[],'I のあとの be動詞は am です。'],
-    [2,'私は日本出身です。','I am from Japan','.','I','肯定',[],[],'from は「～出身」。I am from ～. の形です。'],
-    [3,'私は12歳です。','I am twelve','.','I','肯定',[],[],'年れいも I am ＋ 数字 で言えます。'],
-    [4,'私はおなかがすいています。','I am hungry','.','I','肯定',[],[],'気持ちや状態を言うときも I am ＋ 言葉。'],
-    [5,'私は今、公園にいます。','I am in the park now','.','I','肯定',[],['Now I am in the park'],'in the park は「公園に」。now（今）は文の最後でもOKです。'],
-    [6,'私は犬が好きです。','I like dogs','.','I','肯定',[],[],'like は「好き」という一般動詞なので、am は使いません。'],
-    [7,'私は毎日英語を勉強します。','I study English every day','.','I','肯定',[],['Every day I study English'],'every day は「毎日」。2語で1セットです。'],
-    [8,'私は7時に朝ごはんを食べます。','I eat breakfast at seven','.','I','肯定',[],['At seven I eat breakfast'],'at seven は「7時に」。時間を表す言葉は後ろに置けます。'],
-    [9,'私は自転車で学校に行きます。','I go to school by bike','.','I','肯定',[],[],'go to ～ は「～へ行く」、by bike は「自転車で」。'],
-    [10,'私はよく家で音楽を聞きます。','I often listen to music at home','.','I','肯定',[],[],'often（よく）は一般動詞の前に置きます。'],
-    [11,'私はときどきマンガを読みます。','I sometimes read comics','.','I','肯定',[],[],'sometimes（ときどき）も一般動詞の前です。'],
-    [12,'私は放課後サッカーをします。','I play soccer after school','.','I','肯定',[],[],'after school は「放課後」。'],
-    [13,'私はトマトが好きではありません。','I do not like tomatoes','.','I','否定',['am'],[],'一般動詞（like）の否定文は、動詞の前に do not を置きます。'],
-    [14,'私はスポーツが得意ではありません。','I am not good at sports','.','I','否定',['do'],[],'be動詞（am）の否定文は am not。do は使いません。'],
-    [15,'私は部活動に入っていません。','I am not in a club','.','I','否定',['do'],[],'in a club は「部活動に入っている」。be動詞なので am not です。'],
-    [16,'私はコーヒーを飲みません。','I do not drink coffee','.','I','否定',['am'],[],'一般動詞（drink）の否定文は do not ＋ 動詞。'],
-    [17,'あなたは親切です。','You are kind','.','You','肯定',[],[],'You のあとの be動詞は are です。'],
-    [18,'あなたは私の友達です。','You are my friend','.','You','肯定',[],[],'my friend は「私の友達」。'],
-    [19,'あなたは上手なテニス選手です。','You are a good tennis player','.','You','肯定',[],[],'a good tennis player（上手なテニス選手）は1つのかたまりです。'],
-    [20,'あなたは猫が好きです。','You like cats','.','You','肯定',[],[],'You like ～ は I like ～ と同じ形です。'],
-    [21,'あなたは毎朝走ります。','You run every morning','.','You','肯定',[],['Every morning you run'],'every morning は「毎朝」。'],
-    [22,'あなたは上手に英語を話します。','You speak English well','.','You','肯定',[],[],'well は「上手に」。文の最後に置きます。'],
-    [23,'あなたは放課後サッカーをします。','You play soccer after school','.','You','肯定',[],[],'play soccer は「サッカーをする」。a や the は要りません。'],
-    [24,'あなたは東京出身ではありません。','You are not from Tokyo','.','You','否定',['do'],[],'be動詞（are）の否定文は are not です。'],
-    [25,'あなたはコーヒーを飲みません。','You do not drink coffee','.','You','否定',['are'],[],'一般動詞の否定文は do not ＋ 動詞。'],
-    [26,'あなたは今、忙しくありません。','You are not busy now','.','You','否定',['do'],[],'busy（忙しい）は状態を表す言葉なので are not です。'],
-    [27,'あなたは新入生ですか。','Are you a new student','?','You','疑問',['do'],[],'be動詞（are）の疑問文は、Are を文の最初に置きます。'],
-    [28,'あなたは部活動に入っていますか。','Are you in a club','?','You','疑問',['do'],[],'in a club は be動詞を使うので Are you ～? です。'],
-    [29,'あなたは日曜日は忙しいですか。','Are you busy on Sundays','?','You','疑問',['do'],[],'busy は be動詞を使います。on Sundays は「日曜日に」。'],
-    [30,'あなたは音楽が好きですか。','Do you like music','?','You','疑問',['are'],[],'一般動詞（like）の疑問文は、Do を文の最初に置きます。'],
-    [31,'あなたはギターをひきますか。','Do you play the guitar','?','You','疑問',['are'],[],'楽器には the をつけます（the guitar）。'],
-    [32,'あなたは毎日練習しますか。','Do you practice every day','?','You','疑問',['are'],[],'practice は一般動詞なので Do you ～? です。']
-  ];
-  var Q = ROWS.map(function(r){return {id:r[0],ja:r[1],en:r[2],p:r[3],subj:r[4],type:r[5],extra:r[6],alts:r[7],note:r[8]};});
-  var FILTER = {
-    all:function(){return true;},
-    I:function(q){return q.subj==='I';},
-    You:function(q){return q.subj==='You';},
-    neg:function(q){return q.type==='否定';},
-    ask:function(q){return q.type==='疑問';}
-  };
+  // 問題データは lessons/lessonN.js にあります。
+  // 1行: [番号, Part, 日本語, 英文(句読点なし), 句読点, 種類(肯定/否定/疑問), ひっかけ単語, 別解, ヒント]
+  var LESSONS = (window.LESSONS || []).slice().sort(function(a,b){return a.no-b.no;});
+  var Q = [];
+  LESSONS.forEach(function(L){
+    L.qs = L.rows.map(function(r){
+      return {id:'L'+L.no+'-'+r[0], lesson:L.no, part:r[1], ja:r[2], en:r[3], p:r[4], type:r[5], extra:r[6], alts:r[7], note:r[8]};
+    });
+    Q = Q.concat(L.qs);
+  });
+  // 文の最初でも大文字のままにする語（人名・地名など）
+  var PROPER = {'I':1};
+  Q.forEach(function(q){ q.en.split(' ').forEach(function(w,i){ if(i>0 && /^[A-Z]/.test(w)) PROPER[w.replace(/[,]$/,'')]=1; }); });
+  ['Ms.','Mr.','Ken','Ann','Kevin','Renshi'].forEach(function(w){ PROPER[w]=1; });
 
   var $ = function(id){return document.getElementById(id);};
   var KEY = 'narabekae-v1';
   var stats = {misses:{}, days:{}};
   try{ var raw = localStorage.getItem(KEY); if(raw){ var o = JSON.parse(raw); if(o && o.misses && o.days) stats = o; } }catch(e){}
+  // 以前の記録（番号だけのID）を Lesson 1 の記録として引き継ぐ
+  Object.keys(stats.misses).forEach(function(k){
+    if(/^\d+$/.test(k)){ var nk='L1-'+k; stats.misses[nk]=(stats.misses[nk]||0)+stats.misses[k]; delete stats.misses[k]; }
+  });
   function save(){ try{ localStorage.setItem(KEY, JSON.stringify(stats)); }catch(e){} }
+  save();
   function todayKey(){ var d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
   function day(){ var k=todayKey(); if(!stats.days[k]) stats.days[k]={n:0,ok:0}; return stats.days[k]; }
 
+  var lesson = null;   // 選んでいる Lesson（null なら全 Lesson のまとめ）
   var cat = 'all';
   var round = null;
   var canSpeak = ('speechSynthesis' in window) && ('SpeechSynthesisUtterance' in window);
 
   function show(name){
-    ['home','quiz','result'].forEach(function(s){ $(s).hidden = (s!==name); });
+    ['menu','home','quiz','result'].forEach(function(s){ $(s).hidden = (s!==name); });
     window.scrollTo(0,0);
   }
   function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
@@ -213,27 +216,99 @@ button:focus-visible{outline:3px solid var(--base);outline-offset:2px}
     try{ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=0.85; speechSynthesis.speak(u); }catch(e){}
   }
   function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function weakCount(qs){ return qs.filter(function(q){ return (stats.misses[q.id]||0)>0; }).length; }
+  function curQs(){ return lesson ? lesson.qs : Q; }
+  function findLesson(no){ for(var i=0;i<LESSONS.length;i++){ if(LESSONS[i].no===no) return LESSONS[i]; } return null; }
+  function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
 
-  /* ---------- ホーム ---------- */
-  function renderHome(){
+  /* ---------- Lesson 一覧 ---------- */
+  function renderMenu(){
     var d = day();
-    var weak = Object.keys(stats.misses).filter(function(k){return stats.misses[k]>0;}).length;
-    $('stats').innerHTML = '今日は <b>'+d.n+'</b> 問にちょうせん、<b>'+d.ok+'</b> 問を1回で正解。<br>まだ苦手な問題：<b>'+weak+'</b> 問';
+    $('mstats').innerHTML = '今日は <b>'+d.n+'</b> 問にちょうせん、<b>'+d.ok+'</b> 問を1回で正解。<br>まだ苦手な問題：ぜんぶで <b>'+weakCount(Q)+'</b> 問';
+    var ul = $('lessons'); ul.innerHTML = '';
+    function card(no, title, sub, w, href, mix){
+      var li = el('li'); var b = el('button', 'lcard'+(mix?' mix':'')); b.type='button';
+      b.appendChild(el('span','no',no));
+      var box = el('span'); box.appendChild(el('span','t',title)); box.appendChild(el('span','g',sub)); box.appendChild(el('span','w',w));
+      b.appendChild(box);
+      b.addEventListener('click', function(){ location.hash = href; });
+      li.appendChild(b); ul.appendChild(li);
+    }
+    LESSONS.forEach(function(L){
+      card(L.no, 'Lesson '+L.no+'  '+L.title, L.grammar, '全 '+L.qs.length+' 問・苦手 '+weakCount(L.qs)+' 問', 'L'+L.no);
+    });
+    card('★', 'まとめ（Lesson 1〜'+LESSONS.length+'）', '全部の Lesson からまぜて出題。苦手な問題が多めに出ます。', '全 '+Q.length+' 問・苦手 '+weakCount(Q)+' 問', 'all', true);
     $('crumb').textContent = '';
+  }
+
+  /* ---------- Lesson ごとのホーム ---------- */
+  function filters(){
+    var f = [{k:'all', label:'すべて', test:function(){return true;}}];
+    if(lesson){
+      lesson.parts.forEach(function(name, i){ f.push({k:'p'+(i+1), label:'Part '+(i+1), sub:name, test:function(q){return q.part===i+1;}}); });
+    }
+    var qs = curQs();
+    if(qs.some(function(q){return q.type==='否定';})) f.push({k:'neg', label:'否定文', test:function(q){return q.type==='否定';}});
+    if(qs.some(function(q){return q.type==='疑問';})) f.push({k:'ask', label:'疑問文', test:function(q){return q.type==='疑問';}});
+    f.push({k:'weak', label:'苦手だけ', test:function(q){return (stats.misses[q.id]||0)>0;}});
+    return f;
+  }
+  function renderHome(){
+    if(lesson){
+      $('ltitle').textContent = 'Lesson '+lesson.no+'  '+lesson.title;
+      $('lsub').textContent = lesson.theme+'｜'+lesson.grammar;
+      $('crumb').textContent = 'Lesson '+lesson.no;
+    } else {
+      $('ltitle').textContent = 'まとめ（Lesson 1〜'+LESSONS.length+'）';
+      $('lsub').textContent = '全部の Lesson からまぜて出題します。';
+      $('crumb').textContent = 'まとめ';
+    }
+    var chips = $('chips'); chips.innerHTML = '';
+    var fs = filters();
+    if(!fs.some(function(f){return f.k===cat;})) cat = 'all';
+    fs.forEach(function(f){
+      var b = el('button','chip',f.label); b.type='button';
+      b.setAttribute('data-cat', f.k); b.setAttribute('aria-pressed', f.k===cat ? 'true':'false');
+      if(f.sub){ b.appendChild(el('small',null,f.sub)); }
+      chips.appendChild(b);
+    });
+    var d = day(), qs = curQs();
+    $('stats').innerHTML = '今日は <b>'+d.n+'</b> 問にちょうせん、<b>'+d.ok+'</b> 問を1回で正解。<br>この'+(lesson?' Lesson':'まとめ')+'の苦手な問題：<b>'+weakCount(qs)+'</b> 問（全 '+qs.length+' 問）';
+    updateStart();
+  }
+  function pool(){
+    var f = filters().filter(function(x){return x.k===cat;})[0];
+    return curQs().filter(f.test);
+  }
+  function updateStart(){
+    var n = pool().length;
+    $('start').disabled = n===0;
+    $('start').textContent = n===0 ? '苦手な問題はありません' : Math.min(5,n)+'問はじめる';
   }
   $('chips').addEventListener('click', function(e){
     var b = e.target.closest('.chip'); if(!b) return;
     cat = b.getAttribute('data-cat');
     Array.prototype.forEach.call($('chips').children, function(c){ c.setAttribute('aria-pressed', c===b ? 'true':'false'); });
+    updateStart();
   });
+  $('toMenu').addEventListener('click', function(){ location.hash = ''; });
   $('start').addEventListener('click', startRound);
   $('again').addEventListener('click', startRound);
   $('rhome').addEventListener('click', function(){ renderHome(); show('home'); });
 
+  /* ---------- 画面の切りかえ（URL の #L1 〜 #L9、#all） ---------- */
+  function route(){
+    var h = location.hash.replace('#','');
+    var m = /^L(\d+)$/.exec(h);
+    if(m && findLesson(+m[1])){ var L = findLesson(+m[1]); if(L!==lesson) cat='all'; lesson = L; renderHome(); show('home'); }
+    else if(h==='all'){ if(lesson) cat='all'; lesson = null; renderHome(); show('home'); }
+    else { renderMenu(); show('menu'); }
+  }
+  window.addEventListener('hashchange', route);
+
   /* ---------- ラウンド ---------- */
   function startRound(){
-    var pool = Q.filter(FILTER[cat]);
-    var picked = pool.map(function(q){ return {q:q, s:(stats.misses[q.id]||0)*2 + Math.random()*3}; })
+    var picked = pool().map(function(q){ return {q:q, s:(stats.misses[q.id]||0)*2 + Math.random()*3}; })
       .sort(function(a,b){return b.s-a.s;}).slice(0,5).map(function(x){return {q:x.q, retry:false};});
     round = {queue:picked, idx:0, first:{}};
     loadQuestion();
@@ -242,7 +317,7 @@ button:focus-visible{outline:3px solid var(--base);outline-offset:2px}
 
   function loadQuestion(){
     var item = round.queue[round.idx], q = item.q;
-    var base = q.en.split(' ').map(function(w,i){ return (i===0 && w!=='I') ? w.toLowerCase() : w; });
+    var base = q.en.split(' ').map(function(w,i){ return (i===0 && !PROPER[w]) ? w.toLowerCase() : w; });
     var all = base.concat(q.extra);
     var tiles = all.map(function(t,i){ return {id:i, text:t}; });
     var order = tiles.map(function(t){return t.id;});
@@ -250,7 +325,7 @@ button:focus-visible{outline:3px solid var(--base);outline-offset:2px}
     do { shuffle(order); guard++; } while (guard<20 && order.slice(0,base.length).every(function(v,i){return v===i;}));
     round.cur = {q:q, retry:item.retry, tiles:tiles, order:order, placed:[], answered:false, nbase:base.length};
     $('ja').innerHTML = '';
-    var small = document.createElement('small'); small.textContent = '英語にしよう' ; $('ja').appendChild(small);
+    var small = document.createElement('small'); small.textContent = 'Lesson '+q.lesson+' Part '+q.part+'・英語にしよう'; $('ja').appendChild(small);
     $('ja').appendChild(document.createTextNode(q.ja));
     if(item.retry){ var tg=document.createElement('span'); tg.className='tag'; tg.textContent='ふくしゅう'; small.appendChild(tg); }
     $('fb').hidden = true; $('nextwrap').hidden = true; $('actions').hidden = false;
@@ -339,7 +414,7 @@ button:focus-visible{outline:3px solid var(--base);outline-offset:2px}
     var ids = Object.keys(round.first);
     var okN = ids.filter(function(k){return round.first[k];}).length;
     $('rscore').textContent = ids.length+'問中 '+okN+'問、1回で正解';
-    $('rmsg').textContent = okN===ids.length ? 'ぜんぶ1回で正解です。別の種類の問題にも挑戦してみよう。' : 'まちがえた問題は、次回から多めに出ます。正しい文を声に出して読んでおこう。';
+    $('rmsg').textContent = okN===ids.length ? 'ぜんぶ1回で正解です。ほかの Part や Lesson にも挑戦してみよう。' : 'まちがえた問題は、次回から多めに出ます。正しい文を声に出して読んでおこう。';
     var ul = $('rmiss'); ul.innerHTML = '';
     var seen = {};
     round.queue.forEach(function(it){
@@ -362,7 +437,7 @@ button:focus-visible{outline:3px solid var(--base);outline-offset:2px}
     show('result');
   }
 
-  renderHome();
+  route();
 })();
 </script>
 </body>
