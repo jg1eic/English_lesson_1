@@ -1,12 +1,12 @@
-// Lesson 8 Discover Japan
+// Lesson 8
 // 問題: [番号, Part, 日本語, 英文(句読点なし), 句読点, 種類(肯定/否定/疑問), ひっかけ単語, 別解, ヒント]
 (window.LESSONS = window.LESSONS || []).push({
-  no: 8, title: 'Discover Japan', theme: '日本発見の旅',
+  no: 8,
   grammar: 'be動詞の過去形（was / were）、過去進行形、look ～',
   parts: ['was / were', '～していた', 'look ～'],
   rows: [
-    [1,1,'昨日は晴れていました。','It was sunny yesterday','.','肯定',['is'],['Yesterday it was sunny'],'is の過去形は was です。'],
-    [2,1,'紅葉はとても美しかったです。','The red leaves were very beautiful','.','肯定',['was'],[],'主語が複数（leaves）なので were を使います。'],
+    [1,1,'昨日はくもっていました。','It was cloudy yesterday','.','肯定',['is'],['Yesterday it was cloudy'],'is の過去形は was です。'],
+    [2,1,'その花はとても美しかったです。','The flowers were very beautiful','.','肯定',['was'],[],'主語が複数（flowers）なので were を使います。'],
     [3,1,'その旅行は楽しかったです。','The trip was fun','.','肯定',['were'],[],'the trip（1つ）なので was。'],
     [4,1,'私はとても疲れていました。','I was very tired','.','肯定',['am'],[],'am の過去形は was。'],
     [5,1,'あなたは昨日、家にいましたか。','Were you at home yesterday','?','疑問',['did'],[],'are の過去形は were。疑問文は Were を最初に置きます。'],
@@ -17,7 +17,7 @@
     [10,1,'その食べ物はおいしかったです。','The food was delicious','.','肯定',['were'],[],'delicious は「とてもおいしい」。'],
     [11,1,'彼らは忙しくありませんでした。','They were not busy','.','否定',['was'],[],'they のときは were not。'],
     [12,1,'その映画はおもしろかったですか。','Was the movie interesting','?','疑問',['did'],[],'Was を最初に置いて疑問文にします。'],
-    [13,2,'私はスキーをしていました。','I was skiing','.','肯定',['am'],[],'「～していた」は was / were ＋ -ing です。'],
+    [13,2,'私はスケートをしていました。','I was skating','.','肯定',['am'],[],'「～していた」は was / were ＋ -ing です。'],
     [14,2,'私はそのとき、テレビを見ていました。','I was watching TV then','.','肯定',['am'],[],'then は「そのとき」。'],
     [15,2,'彼らは公園で走っていました。','They were running in the park','.','肯定',['was'],[],'they なので were running。'],
     [16,2,'あなたは何をしていましたか。','What were you doing','?','疑問',['did'],[],'What のあとに were you doing を続けます。'],

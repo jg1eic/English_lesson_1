@@ -1,7 +1,7 @@
-// Lesson 3 My Treasure
+// Lesson 3
 // 問題: [番号, Part, 日本語, 英文(句読点なし), 句読点, 種類(肯定/否定/疑問), ひっかけ単語, 別解, ヒント]
 (window.LESSONS = window.LESSONS || []).push({
-  no: 3, title: 'My Treasure', theme: '大切なもの',
+  no: 3,
   grammar: 'be動詞 is、what、who、him / her',
   parts: ['This is / That is', 'Is this? / What is?', 'Who? / him / her'],
   rows: [

@@ -1,7 +1,7 @@
-// Lesson 1 About Me
+// Lesson 1
 // 問題: [番号, Part, 日本語, 英文(句読点なし), 句読点, 種類(肯定/否定/疑問), ひっかけ単語, 別解, ヒント]
 (window.LESSONS = window.LESSONS || []).push({
-  no: 1, title: 'About Me', theme: '新しい友だち',
+  no: 1,
   grammar: 'be動詞・一般動詞（I / you）、What ～?',
   parts: ['I am / I like', 'Are you? / Do you? / not', 'What ～?'],
   rows: [

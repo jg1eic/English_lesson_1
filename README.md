@@ -1,7 +1,7 @@
 # English_lesson_1
 
 中学1年生向けの英語練習アプリ「ならべかえ英作文」です。日本語を見て、単語カードをタップして英文を作ります。
-教科書（NEW CROWN 1）の Lesson 1〜9 に合わせて、Lesson ごとに練習できます。
+中学1年の Lesson 1〜9 の文法に合わせて、Lesson ごとに練習できます。
 
 - 最初の画面で Lesson をえらび、Part・否定文・疑問文・苦手だけ、で絞り込めます
 - 「まとめ」をえらぶと、全 Lesson からまぜて出題します
@@ -13,17 +13,17 @@
 `…/index.html#L1` 〜 `#L9` で、その Lesson を直接開けます（`#all` はまとめ）。
 今習っている Lesson をスマホのホーム画面に追加しておくと便利です。
 
-| Lesson | タイトル | 文法 |
-|---|---|---|
-| 1 | About Me | be動詞・一般動詞（I / you）、What ～? |
-| 2 | My Hero | can |
-| 3 | My Treasure | is、what、who、him / her |
-| 4 | My Summer Plans | went / ate / saw / enjoyed -ing、want to |
-| 5 | Ms. Brown's Family | 3人称単数現在形、Whose ～? |
-| 6 | School Life in the U.S.A. | 現在進行形、Which ～? |
-| 7 | Athletes with Spirit | 一般動詞の過去形 |
-| 8 | Discover Japan | was / were、過去進行形、look ～ |
-| 9 | Emergency Food | will / be going to |
+| Lesson | 文法 |
+|---|---|
+| 1 | be動詞・一般動詞（I / you）、What ～? |
+| 2 | can |
+| 3 | is、what、who、him / her |
+| 4 | went / ate / saw / enjoyed -ing、want to |
+| 5 | 3人称単数現在形、Whose ～? |
+| 6 | 現在進行形、Which ～? |
+| 7 | 一般動詞の過去形 |
+| 8 | was / were、過去進行形、look ～ |
+| 9 | will / be going to |
 
 ## 問題を追加・修正する
 

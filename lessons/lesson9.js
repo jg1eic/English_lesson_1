@@ -1,7 +1,7 @@
-// Lesson 9 Emergency Food
+// Lesson 9
 // 問題: [番号, Part, 日本語, 英文(句読点なし), 句読点, 種類(肯定/否定/疑問), ひっかけ単語, 別解, ヒント]
 (window.LESSONS = window.LESSONS || []).push({
-  no: 9, title: 'Emergency Food', theme: '災害への備えと非常食',
+  no: 9,
   grammar: '未来の表現（will / be going to）',
   parts: ['will', 'be going to'],
   rows: [

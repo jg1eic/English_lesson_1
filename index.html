@@ -185,7 +185,7 @@ button:focus-visible{outline:3px solid var(--base);outline-offset:2px}
   // 文の最初でも大文字のままにする語（人名・地名など）
   var PROPER = {'I':1};
   Q.forEach(function(q){ q.en.split(' ').forEach(function(w,i){ if(i>0 && /^[A-Z]/.test(w)) PROPER[w.replace(/[,]$/,'')]=1; }); });
-  ['Ms.','Mr.','Ken','Ann','Kevin','Renshi'].forEach(function(w){ PROPER[w]=1; });
+  ['Ms.','Mr.','Ken','Emma','Tom','Yuta'].forEach(function(w){ PROPER[w]=1; });
 
   var $ = function(id){return document.getElementById(id);};
   var KEY = 'narabekae-v1';
@@ -235,7 +235,7 @@ button:focus-visible{outline:3px solid var(--base);outline-offset:2px}
       li.appendChild(b); ul.appendChild(li);
     }
     LESSONS.forEach(function(L){
-      card(L.no, 'Lesson '+L.no+'  '+L.title, L.grammar, '全 '+L.qs.length+' 問・苦手 '+weakCount(L.qs)+' 問', 'L'+L.no);
+      card(L.no, 'Lesson '+L.no, L.grammar, '全 '+L.qs.length+' 問・苦手 '+weakCount(L.qs)+' 問', 'L'+L.no);
     });
     card('★', 'まとめ（Lesson 1〜'+LESSONS.length+'）', '全部の Lesson からまぜて出題。苦手な問題が多めに出ます。', '全 '+Q.length+' 問・苦手 '+weakCount(Q)+' 問', 'all', true);
     $('crumb').textContent = '';
@@ -255,8 +255,8 @@ button:focus-visible{outline:3px solid var(--base);outline-offset:2px}
   }
   function renderHome(){
     if(lesson){
-      $('ltitle').textContent = 'Lesson '+lesson.no+'  '+lesson.title;
-      $('lsub').textContent = lesson.theme+'｜'+lesson.grammar;
+      $('ltitle').textContent = 'Lesson '+lesson.no;
+      $('lsub').textContent = lesson.grammar;
       $('crumb').textContent = 'Lesson '+lesson.no;
     } else {
       $('ltitle').textContent = 'まとめ（Lesson 1〜'+LESSONS.length+'）';

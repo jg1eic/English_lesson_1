@@ -1,7 +1,7 @@
-// Lesson 4 My Summer Plans
+// Lesson 4
 // 問題: [番号, Part, 日本語, 英文(句読点なし), 句読点, 種類(肯定/否定/疑問), ひっかけ単語, 別解, ヒント]
 (window.LESSONS = window.LESSONS || []).push({
-  no: 4, title: 'My Summer Plans', theme: '夏休みの予定',
+  no: 4,
   grammar: 'went / ate / saw / enjoyed -ing、want to ～',
   parts: ['went / ate / saw / enjoyed', 'want to ～ / Where ～?'],
   rows: [

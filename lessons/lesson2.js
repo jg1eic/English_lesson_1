@@ -1,7 +1,7 @@
-// Lesson 2 My Hero
+// Lesson 2
 // 問題: [番号, Part, 日本語, 英文(句読点なし), 句読点, 種類(肯定/否定/疑問), ひっかけ単語, 別解, ヒント]
 (window.LESSONS = window.LESSONS || []).push({
-  no: 2, title: 'My Hero', theme: 'あこがれの人物',
+  no: 2,
   grammar: '助動詞 can',
   parts: ['He / She can ～', 'Can you? / cannot'],
   rows: [
