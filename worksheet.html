@@ -48,8 +48,10 @@ body{margin:0;background:#eef2f9;color:var(--ink);font-family:var(--jp);line-hei
    linear-gradient(#e08a8a,#e08a8a) 0 24mm/100% .3mm no-repeat,linear-gradient(#9fb6e0,#9fb6e0) 0 28mm/100% .25mm no-repeat}
 .w+.w{margin-top:3.5mm}
 .w .tr{position:absolute;left:1mm;top:0;height:8mm;line-height:8.6mm;font-family:var(--en);font-size:17pt;color:#b9c4dc;white-space:nowrap;letter-spacing:.2mm}
+.page.ans{overflow:visible}
 .ans h2{font-size:14pt;margin:0 0 3mm}
-.ans ol{margin:0;padding:0;list-style:none;columns:2;column-gap:8mm;column-fill:balance;height:auto;font-family:var(--en);font-size:10.5pt}
+.ans .cols{display:grid;grid-template-columns:1fr 1fr;column-gap:8mm;align-items:start}
+.ans ol{margin:0;padding:0;list-style:none;font-family:var(--en);font-size:10.5pt}
 .ans li{break-inside:avoid;margin-bottom:2mm;display:flex;gap:2mm}
 .ans li b{flex:none;min-width:7mm;font-weight:700}
 .ans li small{display:block;font-family:var(--jp);font-size:8pt;color:var(--sub)}
@@ -184,9 +186,13 @@ body{margin:0;background:#eef2f9;color:var(--ink);font-family:var(--jp);line-hei
         ansPages++;
         var ap=el('div','page ans');
         var hd2=el('div','hd');var l2=el('div');l2.appendChild(el('div','t','Answers'+(qs.length>PER?'  ('+(ansPages)+')':'')));l2.appendChild(el('div','g','Lesson '+L.no+(pn?'  Part '+pn:'')+'　こたえ（丸つけ用）'));hd2.appendChild(l2);ap.appendChild(hd2);
-        var ol=el('ol');
-        qs.slice(st,st+PER).forEach(function(q,i){var li=el('li');li.appendChild(el('b',null,(st+i+1)+'.'));var s=el('span',null,cap(q.en)+q.p);s.appendChild(el('small',null,q.ja));li.appendChild(s);ol.appendChild(li);});
-        ap.appendChild(ol);paper.appendChild(ap);
+        var chunk=qs.slice(st,st+PER), half=Math.ceil(chunk.length/2), cols=el('div','cols');
+        [chunk.slice(0,half),chunk.slice(half)].forEach(function(part,ci){
+          var ol=el('ol');
+          part.forEach(function(q,i){var n=st+(ci?half:0)+i+1;var li=el('li');li.appendChild(el('b',null,n+'.'));var s=el('span',null,cap(q.en)+q.p);s.appendChild(el('small',null,q.ja));li.appendChild(s);ol.appendChild(li);});
+          cols.appendChild(ol);
+        });
+        ap.appendChild(cols);paper.appendChild(ap);
       }
     }
     $('info').textContent=qs.length+'問・問題用紙 '+pages+'まい'+(withAns?'＋答え '+ansPages+'まい':'')+'（A4）。印刷の画面で「余白：なし」「倍率：100%」にするときれいに出ます。';
