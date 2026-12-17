@@ -105,6 +105,7 @@ button:focus-visible{outline:3px solid var(--base);outline-offset:2px}
     <p class="label" style="margin-top:4px">出す問題</p>
     <div class="chips" id="chips" role="group" aria-label="出す問題をえらぶ"></div>
     <button class="btn primary" id="start">5問はじめる</button>
+    <a class="btn" id="print" href="worksheet.html" style="display:flex;align-items:center;justify-content:center;margin-top:10px;text-decoration:none;color:var(--ink)">書く練習プリントを作る（印刷）</a>
     <div class="stats" id="stats"></div>
     <p class="label">正解した問題が「クリア」になります。まちがえた問題は「苦手」になり、正解できるまで多めに出ます。ひっかけの単語が1つ混ざる問題もあります。</p>
   </section>
@@ -299,6 +300,8 @@ button:focus-visible{outline:3px solid var(--base);outline-offset:2px}
     var d = day(), qs = curQs();
     $('stats').innerHTML = '今日は <b>'+d.n+'</b> 問にちょうせん、<b>'+d.ok+'</b> 問を1回で正解。';
     renderProg(qs);
+    $('print').style.display = lesson ? 'flex' : 'none';
+    if(lesson) $('print').href = 'worksheet.html?l='+lesson.no+(/^p\d+$/.test(cat) ? '&p='+cat.slice(1) : '');
     updateStart();
   }
   function renderProg(qs){
@@ -330,6 +333,7 @@ button:focus-visible{outline:3px solid var(--base);outline-offset:2px}
     cat = b.getAttribute('data-cat');
     Array.prototype.forEach.call($('chips').children, function(c){ c.setAttribute('aria-pressed', c===b ? 'true':'false'); });
     updateStart();
+    if(lesson) $('print').href = 'worksheet.html?l='+lesson.no+(/^p\d+$/.test(cat) ? '&p='+cat.slice(1) : '');
   });
   $('toMenu').addEventListener('click', function(){ location.hash = ''; });
   $('start').addEventListener('click', startRound);

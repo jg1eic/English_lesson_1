@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>プリント | ならべかえ英作文</title>
+<style>
+:root{--ink:#16233f;--sub:#5a6785;--line:#c9d3e8;--en:"Andika","Comic Sans MS","Trebuchet MS",sans-serif;--jp:"Hiragino Sans","Yu Gothic",Meiryo,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#eef2f9;color:var(--ink);font-family:var(--jp);line-height:1.5}
+.ctl{max-width:820px;margin:0 auto;padding:16px}
+.ctl h1{font-size:20px;margin:0 0 4px}
+.ctl p{margin:0 0 12px;color:var(--sub);font-size:14px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:12px}
+.panel label{display:block;font-size:14px;font-weight:700;margin-bottom:4px}
+.panel select{width:100%;height:44px;font-size:16px;border-radius:10px;border:2px solid var(--line);padding:0 8px;background:#fff;color:var(--ink)}
+.panel .opts label{font-weight:500;display:flex;gap:8px;align-items:flex-start;margin:6px 0}
+.panel .opts input{margin-top:5px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.go{height:52px;border-radius:14px;border:0;background:var(--ink);color:#fff;font-size:17px;font-weight:700}
+.back{display:inline-block;margin-bottom:8px;color:#3a63b8;font-weight:700;font-size:15px;text-decoration:none}
+.note{font-size:13px;color:var(--sub)}
+#paper{max-width:210mm;margin:12px auto 40px}
+.page{background:#fff;width:210mm;height:296mm;overflow:hidden;margin:0 auto 12px;padding:12mm 14mm;box-shadow:0 1px 6px rgba(0,0,0,.15);position:relative}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--ink);padding-bottom:3mm;margin-bottom:4mm}
+.hd .t{font-size:18pt;font-weight:700;font-family:var(--en)}
+.hd .g{font-size:9pt;color:var(--sub)}
+.hd .who{font-size:10pt;white-space:nowrap}
+.hd .who span{display:inline-block;border-bottom:1px solid var(--ink);min-width:28mm;margin-left:2mm}
+.q{break-inside:avoid;page-break-inside:avoid;margin-bottom:3.5mm}
+.q .ja{font-size:11.5pt;font-weight:700;display:flex;gap:2.5mm}
+.q .no{flex:none;min-width:8mm;height:6.5mm;border:1.5px solid var(--ink);border-radius:3mm;text-align:center;font-size:9pt;line-height:5.5mm;font-family:var(--en)}
+.q .pt{font-size:8pt;color:var(--sub);font-weight:500;margin-left:auto;white-space:nowrap}
+.q .hint{font-family:var(--en);font-size:10.5pt;margin:1.5mm 0 0 10.5mm;display:flex;flex-wrap:wrap;gap:1.5mm}
+.q .hint i{font-style:normal;border:1px solid var(--sub);border-radius:2mm;padding:0 2.2mm}
+.q .hint b{font-weight:400;font-size:8.5pt;color:var(--sub);align-self:center}
+/* 四線（英語ノート風）：中の2本が青、基準線が赤 */
+.w{position:relative;height:15mm;margin:1.5mm 0 0 10.5mm;
+  background:
+   linear-gradient(#9fb6e0,#9fb6e0) 0 0/100% .25mm no-repeat,
+   linear-gradient(#9fb6e0,#9fb6e0) 0 4mm/100% .25mm no-repeat,
+   linear-gradient(#e08a8a,#e08a8a) 0 8mm/100% .3mm no-repeat,
+   linear-gradient(#9fb6e0,#9fb6e0) 0 12mm/100% .25mm no-repeat}
+.w.two{height:30mm;background:
+   linear-gradient(#9fb6e0,#9fb6e0) 0 0/100% .25mm no-repeat,linear-gradient(#9fb6e0,#9fb6e0) 0 4mm/100% .25mm no-repeat,
+   linear-gradient(#e08a8a,#e08a8a) 0 8mm/100% .3mm no-repeat,linear-gradient(#9fb6e0,#9fb6e0) 0 12mm/100% .25mm no-repeat,
+   linear-gradient(#9fb6e0,#9fb6e0) 0 16mm/100% .25mm no-repeat,linear-gradient(#9fb6e0,#9fb6e0) 0 20mm/100% .25mm no-repeat,
+   linear-gradient(#e08a8a,#e08a8a) 0 24mm/100% .3mm no-repeat,linear-gradient(#9fb6e0,#9fb6e0) 0 28mm/100% .25mm no-repeat}
+.w+.w{margin-top:3.5mm}
+.w .tr{position:absolute;left:1mm;top:0;height:8mm;line-height:8.6mm;font-family:var(--en);font-size:17pt;color:#b9c4dc;white-space:nowrap;letter-spacing:.2mm}
+.ans h2{font-size:14pt;margin:0 0 3mm}
+.ans ol{margin:0;padding:0;list-style:none;columns:2;column-gap:8mm;font-family:var(--en);font-size:10.5pt}
+.ans li{break-inside:avoid;margin-bottom:2mm;display:flex;gap:2mm}
+.ans li b{flex:none;min-width:7mm;font-weight:700}
+.ans li small{display:block;font-family:var(--jp);font-size:8pt;color:var(--sub)}
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff}
+  .ctl{display:none}
+  #paper{margin:0;max-width:none}
+  .page{box-shadow:none;margin:0;break-after:page;page-break-after:always}
+  .page:last-child{break-after:auto;page-break-after:auto}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media (max-width:820px) and (not print){
+  #paper{overflow-x:auto}
+  .page{zoom:.45}
+}
+</style>
+</head>
+<body>
+<div class="ctl">
+  <a class="back" href="./">← ならべかえ英作文にもどる</a>
+  <h1>Lesson ごとのプリント（書く練習）</h1>
+  <p>日本語を見て、英語を書く練習プリントです。ひらいたら「プリントする」を押してください（A4・たて）。</p>
+  <div class="panel">
+    <div class="row">
+      <div><label for="sel-l">Lesson</label><select id="sel-l"></select></div>
+      <div><label for="sel-p">Part</label><select id="sel-p"></select></div>
+    </div>
+    <div>
+      <label for="sel-m">書き方</label>
+      <select id="sel-m">
+        <option value="free">ヒントなし：日本語を見て、英文を書く</option>
+        <option value="hint">ヒントあり：ならべかえる単語が出る</option>
+        <option value="trace">なぞり書き：うすい英文をなぞってから、もう1回書く</option>
+      </select>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="o-ans" checked>答えのページをつける（最後のページ）</label>
+      <label><input type="checkbox" id="o-note">ヒントの文法メモを小さく入れる</label>
+    </div>
+    <button class="go" id="print" type="button">プリントする</button>
+    <p class="note" id="info"></p>
+  </div>
+</div>
+<div id="paper"></div>
+
+<script src="lessons/lesson1.js"></script>
+<script src="lessons/lesson2.js"></script>
+<script src="lessons/lesson3.js"></script>
+<script src="lessons/lesson4.js"></script>
+<script src="lessons/lesson5.js"></script>
+<script src="lessons/lesson6.js"></script>
+<script src="lessons/lesson7.js"></script>
+<script src="lessons/lesson8.js"></script>
+<script src="lessons/lesson9.js"></script>
+<script>
+(function(){
+  var LESSONS=(window.LESSONS||[]).slice().sort(function(a,b){return a.no-b.no;});
+  LESSONS.forEach(function(L){ L.qs=L.rows.map(function(r){return {id:r[0],part:r[1],ja:r[2],en:r[3],p:r[4],extra:r[6],note:r[8]};}); });
+  var PROPER={'I':1,'Ms.':1,'Mr.':1,'Ken':1,'Emma':1,'Tom':1,'Yuta':1};
+  LESSONS.forEach(function(L){L.qs.forEach(function(q){q.en.split(' ').forEach(function(w,i){if(i>0&&/^[A-Z]/.test(w))PROPER[w.replace(/[,]$/,'')]=1;});});});
+  function $(id){return document.getElementById(id);}
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+  function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+  function seeded(n){return function(){n=(n*1664525+1013904223)%4294967296;return n/4294967296;};}
+  function hintWords(q,lno){
+    var ws=q.en.split(' ').map(function(w,i){return (i===0&&!PROPER[w])?w.toLowerCase():w;}).concat(q.extra||[]);
+    var rnd=seeded(lno*1000+q.id*7+13);
+    for(var i=ws.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var t=ws[i];ws[i]=ws[j];ws[j]=t;}
+    var orig=q.en.split(' ').map(function(w,i){return (i===0&&!PROPER[w])?w.toLowerCase():w;}).join(' ');
+    if(ws.join(' ')===orig&&ws.length>1){ws.push(ws.shift());}
+    return ws;
+  }
+  var sl=$('sel-l'),sp=$('sel-p'),sm=$('sel-m');
+  LESSONS.forEach(function(L){var o=el('option',null,'Lesson '+L.no+'（'+L.qs.length+'問）');o.value=L.no;sl.appendChild(o);});
+  function fillParts(){
+    var L=cur();sp.innerHTML='';
+    var o=el('option',null,'ぜんぶ（'+L.qs.length+'問）');o.value='0';sp.appendChild(o);
+    L.parts.forEach(function(n,i){var c=L.qs.filter(function(q){return q.part===i+1;}).length;var x=el('option',null,'Part '+(i+1)+'：'+n+'（'+c+'問）');x.value=i+1;sp.appendChild(x);});
+  }
+  function cur(){var n=+sl.value;return LESSONS.filter(function(L){return L.no===n;})[0];}
+  var qp=new URLSearchParams(location.search);
+  if(qp.get('l')&&LESSONS.some(function(L){return L.no===+qp.get('l');}))sl.value=qp.get('l');
+  fillParts();
+  if(qp.get('p'))sp.value=qp.get('p');
+  if(['free','hint','trace'].indexOf(qp.get('m'))>=0)sm.value=qp.get('m');
+
+  function render(){
+    var L=cur(),pn=+sp.value,mode=sm.value,withAns=$('o-ans').checked,withNote=$('o-note').checked;
+    var qs=pn?L.qs.filter(function(q){return q.part===pn;}):L.qs;
+    var perPage=mode==='trace'?5:(mode==='hint'?7:9);
+    var paper=$('paper');paper.innerHTML='';
+    var pages=Math.ceil(qs.length/perPage);
+    for(var pg=0;pg<pages;pg++){
+      var page=el('div','page');
+      var hd=el('div','hd');var left=el('div');
+      left.appendChild(el('div','t','Lesson '+L.no+(pn?'  Part '+pn:'')));
+      left.appendChild(el('div','g',L.grammar));
+      hd.appendChild(left);
+      var who=el('div','who');who.innerHTML='名前<span></span>　日付<span style="min-width:20mm"></span>';
+      hd.appendChild(who);page.appendChild(hd);
+      qs.slice(pg*perPage,(pg+1)*perPage).forEach(function(q,i){
+        var n=pg*perPage+i+1;
+        var d=el('div','q');
+        var ja=el('div','ja');ja.appendChild(el('span','no',n));ja.appendChild(el('span',null,q.ja));
+        if(!pn)ja.appendChild(el('span','pt','Part '+q.part));
+        d.appendChild(ja);
+        if(mode==='hint'){
+          var h=el('div','hint');var ws=hintWords(q,L.no);
+          ws.forEach(function(w){h.appendChild(el('i',null,w));});
+          h.appendChild(el('b',null,q.p));
+          if(q.extra&&q.extra.length)h.appendChild(el('b',null,'　※いらない語が1つまじっています'));
+          d.appendChild(h);
+        } else if(withNote&&q.note){
+          var nt=el('div','hint');var b=el('b',null,'ヒント：'+q.note);nt.appendChild(b);d.appendChild(nt);
+        }
+        if(mode==='hint'&&withNote&&q.note){var nt2=el('div','hint');nt2.appendChild(el('b',null,'ヒント：'+q.note));d.appendChild(nt2);}
+        if(mode==='trace'){
+          var w1=el('div','w');w1.appendChild(el('span','tr',cap(q.en)+q.p));d.appendChild(w1);
+          d.appendChild(el('div','w'));
+        } else {
+          d.appendChild(el('div','w'));
+        }
+        page.appendChild(d);
+      });
+      paper.appendChild(page);
+    }
+    if(withAns){
+      var ap=el('div','page ans');
+      var hd2=el('div','hd');var l2=el('div');l2.appendChild(el('div','t','Answers'));l2.appendChild(el('div','g','Lesson '+L.no+(pn?'  Part '+pn:'')+'　こたえ（丸つけ用）'));hd2.appendChild(l2);ap.appendChild(hd2);
+      var ol=el('ol');
+      qs.forEach(function(q,i){var li=el('li');li.appendChild(el('b',null,(i+1)+'.'));var s=el('span',null,cap(q.en)+q.p);var sm2=el('small',null,q.ja);s.appendChild(sm2);li.appendChild(s);ol.appendChild(li);});
+      ap.appendChild(ol);paper.appendChild(ap);
+    }
+    $('info').textContent=qs.length+'問・問題用紙 '+pages+'まい'+(withAns?'＋答え 1まい':'')+'（A4）。印刷の画面で「余白：なし」「倍率：100%」にするときれいに出ます。';
+  }
+  ['change','input'].forEach(function(ev){
+    sl.addEventListener(ev,function(){fillParts();render();});
+    sp.addEventListener(ev,render);sm.addEventListener(ev,render);
+    $('o-ans').addEventListener(ev,render);$('o-note').addEventListener(ev,render);
+  });
+  $('print').addEventListener('click',function(){window.print();});
+  render();
+})();
+</script>
+</body>
+</html>
